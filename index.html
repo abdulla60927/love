@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>сары қызым❤️</title>
+
+<style>
+body {
+    background: pink;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+p {
+    font-size: 18px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes {
+    background: green;
+    color: white;
+}
+
+#no {
+    background: red;
+    color: white;
+    position: fixed;
+    top: 55%;
+    left: 55%;
+    transition: 0.15s;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Жәй дос емес, ❤️</h1>
+<p>Серіктесім, махаббатым боласың ба?</p>
+
+<div>
+    <button id="yes">Ия ❤️</button>
+    <button id="no">Жоқ ❌</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+// Ия басылса
+yesBtn.onclick = () => {
+    document.body.innerHTML = `
+        <h1>🥹❤️</h1>
+        <h2>Осы таңдауың үшін мен сені жақсы көрем!</h2>
+        <p>Мен бақыттымын 💖</p>
+    `;
+};
+
+// Жоқ батырмасы қашады
+function move() {
+    const padding = 80;
+
+    const x = Math.random() * (window.innerWidth - padding);
+    const y = Math.random() * (window.innerHeight - padding);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", move);
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    move();
+});
+</script>
+
+</body>
+</html>
